@@ -82,11 +82,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 <script>
 const $=id=>document.getElementById(id),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const EMO=/^\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*$/u,rnd=(a,b)=>a+Math.random()*(b-a),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let _db=null;const idb=()=>_db||(_db=new Promise((r,j)=>{const q=indexedDB.open('wc-public-reset-v2',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>{q.result.onclose=()=>{_db=null};r(q.result)};q.onerror=()=>{_db=null;j(q.error)}}));
+let _db=null;const idb=()=>_db||(_db=new Promise((r,j)=>{const q=indexedDB.open('wc-public-reset-v3',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>{q.result.onclose=()=>{_db=null};r(q.result)};q.onerror=()=>{_db=null;j(q.error)}}));
 const dbGet=async()=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction('k').objectStore('k').get('D');q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}};
 const dbSet=async v=>{try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(v,'D')}catch(e){}};
 const SEED=['在吗','嗯嗯','哈哈哈','好呀','等我一下','你吃饭了吗','在忙呢，晚点说','😂','我也是','真的假的'];
-const def=()=>({S:{name:'陆沉',id:'luchen',myName:'我',av:'',myAv:'',bg:''},cfg:{auto:true,minDelay:2,maxDelay:6,cardMin:1,cardMax:3,stickerProb:15,quoteProb:15,xferOn:true,transferProb:5,xferMin:1,xferMax:520,xferAcc:85,xferBack:15},groups:[{id:'public',name:'公共（未分组）',enabled:true}],cards:SEED.map((c,i)=>({id:i+1,type:EMO.test(c)?'emoji':'text',content:c,group:'public',enabled:true})),seq:100,msgs:[]});
+const def=()=>({S:{name:'',id:'',myName:'',av:'',myAv:'',bg:''},cfg:{auto:true,minDelay:2,maxDelay:6,cardMin:1,cardMax:3,stickerProb:15,quoteProb:15,xferOn:true,transferProb:5,xferMin:1,xferMax:520,xferAcc:85,xferBack:15},groups:[{id:'public',name:'公共（未分组）',enabled:true}],cards:SEED.map((c,i)=>({id:i+1,type:EMO.test(c)?'emoji':'text',content:c,group:'public',enabled:true})),seq:100,msgs:[]});
 let D,sT,typing=false,gen=0,rt,LG='public';
 const save=()=>{clearTimeout(sT);sT=setTimeout(()=>dbSet(D),600)};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -232,5 +232,5 @@ $('mm').addEventListener('click',e=>{if(e.target===$('mm'))$('mm').classList.rem
   L.addEventListener('scroll',()=>{clr();$('mm').classList.remove('on')},{passive:true});
   L.addEventListener('contextmenu',e=>{e.preventDefault();const r=e.target.closest('.r[data-i]');if(r&&!fired)open(r)});
   document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true)})();
-(async()=>{try{indexedDB.deleteDatabase('wc-public-reset-v1')}catch(e){}D=(await dbGet())||def();D.cfg={...def().cfg,...D.cfg};render();D.msgs.filter(m=>m.type==='pay'&&m.w==='m'&&m.pay.st==='wait').forEach(resolveXf)})();
+(async()=>{try{indexedDB.deleteDatabase('wc-public-reset-v1');indexedDB.deleteDatabase('wc-public-reset-v2')}catch(e){}D=(await dbGet())||def();D.cfg={...def().cfg,...D.cfg};render();D.msgs.filter(m=>m.type==='pay'&&m.w==='m'&&m.pay.st==='wait').forEach(resolveXf)})();
 </script></body></html>
